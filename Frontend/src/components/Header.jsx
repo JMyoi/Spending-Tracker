@@ -51,7 +51,7 @@ export default function Header({ onAddYear, existingYears = [] }) {
               <button type="button" onClick={() => { setShowInput(false); setYearValue(''); setTouched(false); }} className="px-3 py-2">Cancel</button>
             </div>
             <div className="text-sm text-red-600 h-4">
-              {touched && !isValidNumber && yearValue !== '' && <span>Enter a valid year between 1900 and 2100.</span>}
+              {touched && !isValidNumber && yearValue !== '' && <span>Enter a valid year</span>}
               {touched && isDuplicate && <span>That year already exists.</span>}
             </div>
           </form>

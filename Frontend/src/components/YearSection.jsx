@@ -1,40 +1,45 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 function MonthButton({ month, index, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="bg-[#d9d9d9] content-stretch flex font-['Inter:Regular',sans-serif] font-normal items-center justify-between leading-[normal] not-italic overflow-clip pb-[30px] pl-[425px] pr-[111px] pt-[21px] w-[996px] hover:bg-[#c9c9c9] transition-colors cursor-pointer"
+      className="bg-[#d9d9d9] w-full flex items-center justify-between px-6 py-5 hover:bg-[#c9c9c9] transition-colors cursor-pointer rounded-md"
     >
-      <p className="basis-0 grow min-h-px min-w-px text-[32px] text-black">{month.name}</p>
-      <p className="text-[20px] text-black w-[180px]">Transactions: {month.transactions.length}</p>
+      <div className="flex-1 text-center text-[32px] text-black">{month.name}</div>
+      <div className="w-[160px] text-right text-[20px] text-black">Transactions: {month.transactions.length}</div>
     </button>
   );
 }
 
 export default function YearSection({ yearData, calculateYTD, onRemoveYear, onMonthClick }) {
+  const [confirming, setConfirming] = useState(false);
+
   return (
     <div className="bg-[#f9f9f9] w-full">
-      <div className="overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col gap-[31px] items-start pb-[126px] pl-[58px] pr-[43px] pt-[19px]">
-          <div className="content-stretch flex gap-[158px] h-[48px] items-center w-[996px]">
-            <div className="bg-[#d9d9d9] content-stretch flex items-start overflow-clip pb-[8px] pl-[26px] pr-[25px] pt-[6px] w-[194px]">
-              <p className="font-['Inter:Regular',sans-serif] font-normal leading-[normal] not-italic text-[20px] text-black w-[143px]">YTD: ${calculateYTD(yearData).toFixed(2)}</p>
+      <div className="overflow-clip rounded-[inherit] size-full max-w-[1100px] mx-auto my-6 px-6 py-6">
+        <div className="flex flex-col gap-6 items-center">
+          <div className="flex items-center justify-between w-full">
+            <div className="bg-[#d9d9d9] px-4 py-2 rounded">
+              <p className="text-[18px] text-black">YTD: ${calculateYTD(yearData).toFixed(2)}</p>
             </div>
-            <div className="content-stretch flex items-center justify-between w-[509px]">
-              <p className="basis-0 font-['Inter:Regular',sans-serif] font-normal grow leading-[normal] min-h-px min-w-px not-italic text-[48px] text-black">{yearData.year}</p>
-              <button
-                onClick={() => onRemoveYear(yearData.year)}
-                className="bg-[#d9d9d9] content-stretch flex items-start overflow-clip pb-0 pl-[13px] pr-[12px] pt-[9px] w-[162px] hover:bg-[#c9c9c9] transition-colors cursor-pointer"
-              >
-                <p className="basis-0 font-['Inter:Regular',sans-serif] font-normal grow h-[26px] leading-[normal] min-h-px min-w-px not-italic text-[16px] text-black">Remove Year</p>
-              </button>
-            </div>
+            <p className="text-[48px] font-['Inter:Regular',sans-serif] text-black text-center flex-1">{yearData.year}</p>
+            {!confirming ? (
+              <button onClick={() => setConfirming(true)} className="bg-[#d9d9d9] px-3 py-2 hover:bg-[#c9c9c9] transition-colors cursor-pointer rounded">Remove Year</button>
+            ) : (
+              <div className="flex gap-2 items-center">
+                <span className="text-sm text-red-600">Delete year?</span>
+                <button onClick={() => { onRemoveYear(yearData.year); setConfirming(false); }} className="bg-red-600 text-white px-3 py-1 rounded">Yes</button>
+                <button onClick={() => setConfirming(false)} className="px-3 py-1 rounded">Cancel</button>
+              </div>
+            )}
           </div>
 
-          {yearData.months.map((month, index) => (
-            <MonthButton key={index} month={month} index={index} onClick={() => onMonthClick(yearData.year, index)} />
-          ))}
+          <div className="w-full flex flex-col gap-3 pt-4">
+            {yearData.months.map((month, index) => (
+              <MonthButton key={index} month={month} index={index} onClick={() => onMonthClick(yearData.year, index)} />
+            ))}
+          </div>
         </div>
       </div>
     </div>

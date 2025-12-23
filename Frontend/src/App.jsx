@@ -64,9 +64,8 @@ export default function App() {
   };
 
   const handleRemoveYear = (yearToRemove) => {
-    if (confirm(`Are you sure you want to remove ${yearToRemove}?`)) {
-      setYears(prevYears => prevYears.filter(y => y.year !== yearToRemove));
-    }
+    // Removal confirmation is handled by the UI in the YearSection component
+    setYears(prevYears => prevYears.filter(y => y.year !== yearToRemove));
   };
 
   const handleMonthClick = (year, monthIndex) => {
@@ -143,7 +142,7 @@ export default function App() {
   return (
     <div className="bg-white">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[39px] items-center px-10 py-10 ">
+        <div className="content-stretch flex flex-col gap-[28px] items-center px-6 py-10 max-w-[1200px] w-full mx-auto">
           {/* Header */}
           <Header onAddYear={handleAddYear} existingYears={years.map(y => y.year)} />
 

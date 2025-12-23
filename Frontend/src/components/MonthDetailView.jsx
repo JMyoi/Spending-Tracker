@@ -9,41 +9,40 @@ export default function MonthDetailView({ year, monthData, onBack, onAddTransact
 
   return (
     <div className="bg-white min-h-screen">
-      <div className="flex flex-col items-center size-full py-[62px]">
+      <div className="flex flex-col items-center size-full py-16">
         {/* Header */}
-        <div className="flex gap-[355px] items-start mb-[60px]">
-          <button onClick={onBack} className="bg-[#d9d9d9] h-[74px] w-[187px] flex items-center justify-center hover:bg-[#c9c9c9] transition-colors cursor-pointer">
-            <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[48px] text-black">Back</p>
+        <div className="flex items-center justify-between w-full max-w-[1100px] mb-8 px-4">
+          <button onClick={onBack} className="bg-[#d9d9d9] px-4 py-3 flex items-center justify-center hover:bg-[#c9c9c9] transition-colors cursor-pointer rounded">
+            <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[24px] text-black">Back</p>
           </button>
-          <div className="bg-[#d9d9d9] h-[94px] w-[440px] flex items-center justify-center">
-            <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[48px] text-black">{monthData?.name} {year}</p>
+          <div className="flex-1 text-center">
+            <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[32px] text-black">{monthData?.name} {year}</p>
           </div>
+          <div className="w-24" />
         </div>
 
         {/* Total */}
-        <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[48px] text-black mb-[90px]">Total: ${monthTotal.toFixed(2)}</p>
+        <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[32px] text-black mb-8">Total: ${monthTotal.toFixed(2)}</p>
 
         {/* Add Transaction Button */}
-        <button onClick={() => setShowForm(!showForm)} className="bg-[#d9d9d9] mb-[30px] px-[30px] py-[10px] hover:bg-[#c9c9c9] transition-colors cursor-pointer">
-          <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[24px] text-black">{showForm ? 'Cancel' : 'Add Transaction'}</p>
+        <button onClick={() => setShowForm(!showForm)} className="bg-[#d9d9d9] mb-6 px-4 py-2 hover:bg-[#c9c9c9] transition-colors cursor-pointer rounded">
+          <p className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[18px] text-black">{showForm ? 'Cancel' : 'Add Transaction'}</p>
         </button>
 
         {showForm && (
-          <TransactionForm onSubmit={(t) => { onAddTransaction(t); setShowForm(false); }} onCancel={() => setShowForm(false)} />
+          <div className="w-full max-w-[1100px] px-4">
+            <TransactionForm monthName={monthData?.name} monthYear={year} onSubmit={(t) => { onAddTransaction(t); setShowForm(false); }} onCancel={() => setShowForm(false)} />
+          </div>
         )}
 
         {/* Transactions List */}
-        <div className="bg-[#d9d9d9] w-[1250px] p-[30px] min-h-[670px]">
-          <div className="flex flex-col gap-[25px]">
+        <div className="bg-[#d9d9d9] w-full max-w-[1100px] p-6 min-h-[300px]">
+          <div className="flex flex-col gap-4">
             {monthData?.transactions.length === 0 ? (
-              <p className="font-['Inter:Regular',sans-serif] font-normal text-[24px] text-black text-center py-[50px]">No transactions yet. Add one to get started!</p>
+              <p className="font-['Inter:Regular',sans-serif] font-normal text-[18px] text-black text-center py-8">No transactions yet. Add one to get started!</p>
             ) : (
               monthData?.transactions.map((transaction) => (
-                <TransactionItem key={transaction.id} transaction={transaction} onRemove={(id) => {
-                  if (confirm(`Delete transaction for ${transaction.item}?`)) {
-                    onRemoveTransaction(id);
-                  }
-                }} />
+                <TransactionItem key={transaction.id} transaction={transaction} onRemove={(id) => onRemoveTransaction(id)} />
               ))
             )}
           </div>

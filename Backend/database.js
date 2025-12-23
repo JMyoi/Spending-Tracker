@@ -13,37 +13,52 @@ import { JSONFilePreset } from 'lowdb/node';
 // This is what your database looks like when first created
 // Replace 'yourResource' with your chosen resource name (e.g., tasks, books, movies)
 
-const defaultData = { 
-  job: [
-    {
-      id:1,
-      employerName: "Amazon",
-      jobTitle: "Software Developer",
-      jobLocation: "New York",
-      jobSalary: 100000,
-      jobLink: "https://www.amazon.jobs/en/jobs/3092174/software-engineer",
-      jobDescription: "Twitch is the world’s biggest live streaming service, with global communities built around gaming, entertainment, music, sports, cooking, and more. It is where thousands of communities come together for whatever, every day. We’re about community, inside and out. You’ll find coworkers who are eager to team up, collaborate, and smash (or elegantly solve) problems together. We’re on a quest to empower live communities, so if this sounds good to you, see what we’re up to on LinkedIn and X,  and discover the projects we’re solving "
+import { v4 as uuidv4 } from 'uuid';
 
-    }, 
+// Explicit seed data for years 2025 and 2024 (months as arrays with transactions)
+const defaultData = {
+  years: [
     {
-      id:2,
-      employerName: "The DYO Inc.",
-      jobTitle: "Junior Software Engineer",
-      jobLocation: "New York",
-      jobSalary: 70000,
-      jobLink: "https://app.joinhandshake.com/e/988295",
-      jobDescription: "We're looking for a Junior Software Engineer to join our team and contribute to an exciting project that combines modern web technologies with 3D visualization and e-commerce capabilities"
-    }, 
+      year: 2025,
+      months: [
+        { name: 'January', transactions: [
+          { id: uuidv4(), date: '2025-01-08', item: 'noodles', price: 20 },
+          { id: uuidv4(), date: '2025-01-20', item: 'candle', price: 30 }
+        ] },
+        { name: 'February', transactions: [] },
+        { name: 'March', transactions: [] },
+        { name: 'April', transactions: [] },
+        { name: 'May', transactions: [] },
+        { name: 'June', transactions: [] },
+        { name: 'July', transactions: [] },
+        { name: 'August', transactions: [] },
+        { name: 'September', transactions: [] },
+        { name: 'October', transactions: [] },
+        { name: 'November', transactions: [] },
+        { name: 'December', transactions: [] }
+      ]
+    },
     {
-      id:3,
-      employerName: "Crunchy Tech",
-      jobTitle: "Software Engineering Intern",
-      jobLocation: "California",
-      jobSalary: 60000,
-      jobLink: "https://app.joinhandshake.com/jobs/10496109?searchId=",
-      jobDescription: "Crunchy Tech is looking for a driven and talented Computer Science or Computer Engineering student to join our team for a one-semester internship during the Spring 2026 term. This is an excellent opportunity for a student in their junior or senior year to gain hands-on experience in a fast-paced, innovative tech environment. "
+      year: 2024,
+      months: [
+        { name: 'January', transactions: [
+          { id: uuidv4(), date: '2024-01-08', item: 'noodles', price: 20 },
+          { id: uuidv4(), date: '2024-01-20', item: 'candle', price: 30 }
+        ] },
+        { name: 'February', transactions: [] },
+        { name: 'March', transactions: [] },
+        { name: 'April', transactions: [] },
+        { name: 'May', transactions: [] },
+        { name: 'June', transactions: [] },
+        { name: 'July', transactions: [] },
+        { name: 'August', transactions: [] },
+        { name: 'September', transactions: [] },
+        { name: 'October', transactions: [] },
+        { name: 'November', transactions: [] },
+        { name: 'December', transactions: [] }
+      ]
     }
-  ] 
+  ]
 };
 
 // TODO: Initialize the database with JSONFilePreset
