@@ -1,16 +1,74 @@
-# React + Vite
+# Spending Tracker 📊
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Spending Tracker** is a simple React + Express + LowDB web app that helps you track monthly spending by year.
 
-Currently, two official plugins are available:
+It lets users:
+- Add and remove years
+- View months for a given year
+- Add and remove transactions (date, item, price) within a specific month
+- See year-to-date (YTD) totals per year and monthly totals
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Tech stack
+- Frontend: React (Vite) + Tailwind-style utility classes
+- Backend: Node.js + Express
+- Database: LowDB (file-based JSON)
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🧭 Project structure
+```
+Frontend/
+  ├─ src/
+  ├─ package.json
+  └─ ...
+Backend/
+  ├─ server.js
+  ├─ database.js   <-- LowDB seed/data
+  └─ package.json
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## ⚙️ Setup & Run (local)
+Follow these steps from the repository root.
+
+1) Backend
+
+```bash
+cd Backend
+npm install
+npm start
+```
+- Starts the backend API server (default: `http://localhost:3000`).
+- The server seeds sample data on first run (years 2024 and 2025).
+
+2) Frontend
+
+```bash
+cd Frontend
+npm install
+npm run dev
+```
+- Starts the Vite dev server. Open the printed URL (`http://localhost:5173`).
+
+---
+
+## 🧩 API (quick reference)
+Base URL: `http://localhost:3000` (or `VITE_API_BASE`)
+
+- GET `/api/years` — list all years
+- GET `/api/years/:year` — get single year
+- POST `/api/years` — create a year (body: `{ "year": 2026 }`)
+- DELETE `/api/years/:year` — delete a year
+- POST `/api/years/:year/months/:month/transactions` — add transaction (body `{ date: "YYYY-MM-DD", item: "...", price: 12.34 }`)
+- DELETE `/api/years/:year/months/:month/transactions/:id` — delete a transaction
+
+---
+
+## ✅ Seed data
+On first run, the backend seeds example data for:
+- 2025 → January with two transactions
+- 2024 → January with two transactions
+
+You can inspect `Backend/db.json` after the first write.
