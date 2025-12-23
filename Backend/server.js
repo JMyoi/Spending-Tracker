@@ -9,6 +9,7 @@
 // TODO: Import required packages
 // Note: File extension .js is REQUIRED for local imports in ESM!
 import express from 'express';
+import cors from 'cors';
 import { v4 as uuidv4 } from 'uuid';
 import db from './database.js';  // ⚠️ Don't forget the .js!
 
@@ -21,6 +22,9 @@ const PORT = 3000;
 // Middleware to parse JSON request bodies
 // ✅ This is built into Express 4.16+ (no need for body-parser package!)
 app.use(express.json());
+
+// CORS - allow frontend dev server to access this API
+app.use(cors());
 
 // ============================================
 // ROUTES

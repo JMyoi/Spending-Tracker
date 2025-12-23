@@ -1,0 +1,207 @@
+{
+  "years": [
+    {
+      "year": 2025,
+      "months": [
+        {
+          "name": "January",
+          "transactions": [
+            {
+              "id": "d8a85aaa-cdb9-4195-a0f9-d0b62fbd37ed",
+              "date": "2025-01-20",
+              "item": "candle",
+              "price": 30
+            }
+          ]
+        },
+        {
+          "name": "February",
+          "transactions": []
+        },
+        {
+          "name": "March",
+          "transactions": []
+        },
+        {
+          "name": "April",
+          "transactions": []
+        },
+        {
+          "name": "May",
+          "transactions": []
+        },
+        {
+          "name": "June",
+          "transactions": [
+            {
+              "id": "ba003065-56f6-4d92-8344-81a61d7dca57",
+              "date": "2025-06-04",
+              "item": "illit",
+              "price": 90,
+              "createdAt": "2025-12-23T09:03:00.451Z"
+            }
+          ]
+        },
+        {
+          "name": "July",
+          "transactions": []
+        },
+        {
+          "name": "August",
+          "transactions": []
+        },
+        {
+          "name": "September",
+          "transactions": []
+        },
+        {
+          "name": "October",
+          "transactions": [
+            {
+              "id": "379a7ba7-7ffc-48f4-8b30-d655cbdd0bec",
+              "date": "2025-10-09",
+              "item": "chair",
+              "price": 200,
+              "createdAt": "2025-12-23T09:03:22.861Z"
+            }
+          ]
+        },
+        {
+          "name": "November",
+          "transactions": []
+        },
+        {
+          "name": "December",
+          "transactions": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "months": [
+        {
+          "name": "January",
+          "transactions": [
+            {
+              "id": "83d0b383-5efc-4a6b-b12e-e35943a69415",
+              "date": "2024-01-08",
+              "item": "noodles",
+              "price": 20
+            },
+            {
+              "id": "ea964211-286e-44d7-8d2f-4e9ffdc29273",
+              "date": "2024-01-20",
+              "item": "candle",
+              "price": 30
+            }
+          ]
+        },
+        {
+          "name": "February",
+          "transactions": []
+        },
+        {
+          "name": "March",
+          "transactions": []
+        },
+        {
+          "name": "April",
+          "transactions": []
+        },
+        {
+          "name": "May",
+          "transactions": []
+        },
+        {
+          "name": "June",
+          "transactions": []
+        },
+        {
+          "name": "July",
+          "transactions": [
+            {
+              "id": "561370f4-c16d-401d-a6f1-d324754af47a",
+              "date": "2024-07-03",
+              "item": "computer",
+              "price": 1000,
+              "createdAt": "2025-12-23T09:03:35.573Z"
+            }
+          ]
+        },
+        {
+          "name": "August",
+          "transactions": []
+        },
+        {
+          "name": "September",
+          "transactions": []
+        },
+        {
+          "name": "October",
+          "transactions": []
+        },
+        {
+          "name": "November",
+          "transactions": []
+        },
+        {
+          "name": "December",
+          "transactions": []
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "months": [
+        {
+          "name": "January",
+          "transactions": []
+        },
+        {
+          "name": "February",
+          "transactions": []
+        },
+        {
+          "name": "March",
+          "transactions": []
+        },
+        {
+          "name": "April",
+          "transactions": []
+        },
+        {
+          "name": "May",
+          "transactions": []
+        },
+        {
+          "name": "June",
+          "transactions": []
+        },
+        {
+          "name": "July",
+          "transactions": []
+        },
+        {
+          "name": "August",
+          "transactions": []
+        },
+        {
+          "name": "September",
+          "transactions": []
+        },
+        {
+          "name": "October",
+          "transactions": []
+        },
+        {
+          "name": "November",
+          "transactions": []
+        },
+        {
+          "name": "December",
+          "transactions": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header.jsx';
 import YearSection from './components/YearSection.jsx';
 import MonthDetailView from './components/MonthDetailView.jsx';
@@ -9,15 +9,10 @@ const MONTHS = [
 ];
 
 export default function App() {
-  const [years, setYears] = useState([
-    {
-      year: 2025,
-      months: MONTHS.map(month => ({
-        name: month,
-        transactions: []
-      }))
-    }
-  ]);
+  const API = import.meta.env.VITE_API_BASE || 'http://localhost:3000';
+  const [years, setYears] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const [currentView, setCurrentView] = useState('home'); // 'home' or 'month'
   const [selectedYear, setSelectedYear] = useState(null);
@@ -51,21 +46,43 @@ export default function App() {
     };
 
     // Use functional update and check inside to avoid race conditions
-    setYears(prevYears => {
-      if (prevYears.find(y => y.year === newYear)) {
-        // Keep behavior: notify user and don't add duplicate
-        alert('This year already exists');
-        return prevYears;
+    // Call backend to create year and refresh list
+    (async () => {
+      try {
+        setLoading(true);
+        const res = await fetch(`${API}/api/years`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ year: newYear })
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.message || 'Failed to create year');
+        await fetchYears();
+      } catch (err) {
+        console.error(err);
+        alert(err.message || 'Error creating year');
+      } finally {
+        setLoading(false);
       }
-      const updated = [...prevYears, newYearData];
-      // Sort descending so newer years appear at the top
-      return updated.sort((a, b) => b.year - a.year);
-    });
+    })();
   };
 
   const handleRemoveYear = (yearToRemove) => {
-    // Removal confirmation is handled by the UI in the YearSection component
-    setYears(prevYears => prevYears.filter(y => y.year !== yearToRemove));
+    // Call backend to remove year then refresh
+    (async () => {
+      try {
+        setLoading(true);
+        const res = await fetch(`${API}/api/years/${yearToRemove}`, { method: 'DELETE' });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.message || 'Failed to delete year');
+        await fetchYears();
+      } catch (err) {
+        console.error(err);
+        alert(err.message || 'Error deleting year');
+      } finally {
+        setLoading(false);
+      }
+    })();
   };
 
   const handleMonthClick = (year, monthIndex) => {
@@ -81,48 +98,65 @@ export default function App() {
   };
 
   const handleAddTransaction = (year, monthIndex, transaction) => {
-    setYears(prevYears => {
-      return prevYears.map(y => {
-        if (y.year === year) {
-          return {
-            ...y,
-            months: y.months.map((m, idx) => {
-              if (idx === monthIndex) {
-                const newTransactions = [...m.transactions, transaction];
-                // Sort by date
-                newTransactions.sort((a, b) => new Date(a.date) - new Date(b.date));
-                return { ...m, transactions: newTransactions };
-              }
-              return m;
-            })
-          };
-        }
-        return y;
-      });
-    });
+    // Post to backend then refresh
+    (async () => {
+      try {
+        setLoading(true);
+        const monthName = MONTHS[monthIndex];
+        const res = await fetch(`${API}/api/years/${year}/months/${encodeURIComponent(monthName)}/transactions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ date: transaction.date, item: transaction.item, price: transaction.price })
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.message || 'Failed to add transaction');
+        await fetchYears();
+      } catch (err) {
+        console.error(err);
+        alert(err.message || 'Error adding transaction');
+      } finally {
+        setLoading(false);
+      }
+    })();
   };
 
   const handleRemoveTransaction = (year, monthIndex, transactionId) => {
-    setYears(prevYears => {
-      return prevYears.map(y => {
-        if (y.year === year) {
-          return {
-            ...y,
-            months: y.months.map((m, idx) => {
-              if (idx === monthIndex) {
-                return {
-                  ...m,
-                  transactions: m.transactions.filter(t => t.id !== transactionId)
-                };
-              }
-              return m;
-            })
-          };
-        }
-        return y;
-      });
-    });
+    (async () => {
+      try {
+        setLoading(true);
+        const monthName = MONTHS[monthIndex];
+        const res = await fetch(`${API}/api/years/${year}/months/${encodeURIComponent(monthName)}/transactions/${transactionId}`, { method: 'DELETE' });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.message || 'Failed to delete transaction');
+        await fetchYears();
+      } catch (err) {
+        console.error(err);
+        alert(err.message || 'Error deleting transaction');
+      } finally {
+        setLoading(false);
+      }
+    })();
   };
+
+  // Fetch years from backend
+  const fetchYears = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const res = await fetch(`${API}/api/years`);
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.message || 'Failed to fetch years');
+      setYears(body.data || []);
+    } catch (err) {
+      console.error(err);
+      setError(err.message || 'Error fetching years');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Load on mount
+  useEffect(() => { fetchYears(); }, []);
 
   if (currentView === 'month') {
     const yearData = years.find(y => y.year === selectedYear);
@@ -143,6 +177,8 @@ export default function App() {
     <div className="bg-white">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[28px] items-center px-6 py-10 max-w-[1200px] w-full mx-auto">
+          {loading && <p className="text-gray-600">Loading...</p>}
+          {error && <p className="text-red-600">{error}</p>}
           {/* Header */}
           <Header onAddYear={handleAddYear} existingYears={years.map(y => y.year)} />
 
